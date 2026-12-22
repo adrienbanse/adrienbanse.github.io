@@ -150,6 +150,7 @@ html[data-theme=dark] .pub-thumb img { background: #fff; mix-blend-mode: normal;
 .cv .card .list-group-item { background: none; border: 0; padding: 0.6rem 0; }
 .cv .font-weight-light, .cv .font-weight-bold { font-weight: 400 !important; }
 .cv .card .list-group-item .badge { padding: 0; background: none !important; box-shadow: none; font: 14px/24px var(--sans); color: var(--global-text-color-light) !important; text-align: left; white-space: nowrap; }
+.cv .cv-group { font-size: 16px; line-height: 1.5; color: var(--global-text-color-light); margin: 1.25rem 0 0.5rem; }
 .cv h6 { font-size: 16px; line-height: 1.5; margin-bottom: 0; }
 .cv h6:not(.title) { color: var(--global-text-color-light); }
 .cv .list-group-item .text-center { text-align: left !important; }
