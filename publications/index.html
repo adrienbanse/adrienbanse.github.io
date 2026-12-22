@@ -42,7 +42,7 @@
     <!-- Styles -->
     
     <link rel="stylesheet" href="/assets/css/main.css?v=d854154c">
-    <link rel="canonical" href="http://localhost:4000/publications/">
+    <link rel="canonical" href="https://adrienbanse.github.io/publications/">
     
     <!-- Dark Mode -->
     
@@ -87,7 +87,7 @@
       .scholar-chart { grid-column: 1 / -1; }
     }
   </style>
-    <link rel="stylesheet" href="/assets/css/minimal.css?v=1">
+    <link rel="stylesheet" href="/assets/css/minimal.css?v=3">
   </head>
 
   <!-- Body -->
@@ -154,37 +154,7 @@
           </header>
 
           <article>
-            <div class="scholar" id="scholar-stats">
-  <div class="scholar-grid">
-    <div class="scholar-tile"><div class="scholar-num" data-key="citations">–</div><div class="scholar-label">Citations</div></div>
-    <div class="scholar-tile"><div class="scholar-num" data-key="h_index">–</div><div class="scholar-label">h-index</div></div>
-    <div class="scholar-tile"><div class="scholar-num" data-key="i10_index">–</div><div class="scholar-label">i10-index</div></div>
-    <div class="scholar-chart" aria-label="Citations per year"></div>
-  </div>
-  <div class="scholar-foot">From my <a href="https://scholar.google.com/citations?user=5IuyFpYAAAAJ" rel="external nofollow noopener" target="_blank">Google Scholar profile</a><span class="scholar-updated"></span>.</div>
-</div>
-<script>
-  fetch("/assets/json/scholar.json", { cache: "no-cache" })
-    .then((r) => (r.ok ? r.json() : Promise.reject()))
-    .then((d) => {
-      const box = document.getElementById("scholar-stats");
-      box.querySelectorAll("[data-key]").forEach((el) => (el.textContent = d[el.dataset.key] ?? "–"));
-      const date = new Date(d.updated + "T00:00:00");
-      box.querySelector(".scholar-updated").textContent = ", updated " + date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-      const years = Object.entries(d.cites_per_year || {});
-      const max = Math.max(1, ...years.map(([, n]) => n));
-      const thisYear = String(new Date().getFullYear());
-      box.querySelector(".scholar-chart").innerHTML = years
-        .map(([y, n]) => `<div class="scholar-bar${y === thisYear ? " scholar-bar-now" : ""}" title="${n} citations in ${y}${y === thisYear ? " (so far)" : ""}">` +
-          `<span class="scholar-bar-n">${n}</span><span class="scholar-bar-fill" style="height:${Math.round((n / max) * 100)}%"></span>` +
-          `<span class="scholar-bar-y">${y}</span></div>`)
-        .join("");
-      box.classList.add("scholar-ready");
-    })
-    .catch(() => {});
-</script>
-
-<h2 id="technical-reports">Technical reports</h2>
+            <h2 id="preprints">Preprints</h2>
 
 <ul class="pubs">
 <li class="pub" id="nl2ltl26">
@@ -432,6 +402,37 @@
   </div>
 </li>
 </ul>
+
+<div class="scholar" id="scholar-stats">
+  <div class="scholar-grid">
+    <div class="scholar-tile"><div class="scholar-num" data-key="citations">–</div><div class="scholar-label">Citations</div></div>
+    <div class="scholar-tile"><div class="scholar-num" data-key="h_index">–</div><div class="scholar-label">h-index</div></div>
+    <div class="scholar-tile"><div class="scholar-num" data-key="i10_index">–</div><div class="scholar-label">i10-index</div></div>
+    <div class="scholar-chart" aria-label="Citations per year"></div>
+  </div>
+  <div class="scholar-foot">From my <a href="https://scholar.google.com/citations?user=5IuyFpYAAAAJ" rel="external nofollow noopener" target="_blank">Google Scholar profile</a><span class="scholar-updated"></span>.</div>
+</div>
+<script>
+  fetch("/assets/json/scholar.json", { cache: "no-cache" })
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .then((d) => {
+      const box = document.getElementById("scholar-stats");
+      box.querySelectorAll("[data-key]").forEach((el) => (el.textContent = d[el.dataset.key] ?? "–"));
+      const date = new Date(d.updated + "T00:00:00");
+      box.querySelector(".scholar-updated").textContent = ", updated " + date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+      const years = Object.entries(d.cites_per_year || {});
+      const max = Math.max(1, ...years.map(([, n]) => n));
+      const thisYear = String(new Date().getFullYear());
+      box.querySelector(".scholar-chart").innerHTML = years
+        .map(([y, n]) => `<div class="scholar-bar${y === thisYear ? " scholar-bar-now" : ""}" title="${n} citations in ${y}${y === thisYear ? " (so far)" : ""}">` +
+          `<span class="scholar-bar-n">${n}</span><span class="scholar-bar-fill" style="height:${Math.round((n / max) * 100)}%"></span>` +
+          `<span class="scholar-bar-y">${y}</span></div>`)
+        .join("");
+      box.classList.add("scholar-ready");
+    })
+    .catch(() => {});
+</script>
+
 <div class="modal fade demo-modal" id="demo-modal" tabindex="-1" role="dialog" aria-label="Demo video" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered" role="document">
     <div class="modal-content">
